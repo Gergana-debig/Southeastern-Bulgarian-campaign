@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Southeast Bulgaria Development Plan 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --cream: #f8f5ef; --ink: #1e1c18; --ink2: #4a4840; --muted: #8a8680; --rule: #ddd9d0;
+  --green: #2a6e45; --green-light: #eaf3ed;
+  --red: #b83222; --red-light: #fbecea;
+  --amber: #9a5c10; --amber-light: #fdf3e3;
+  --blue: #1e4a82; --blue-light: #e8eef8;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--ink); font-family: 'Source Sans 3', sans-serif; font-size: 15px; line-height: 1.6; overflow-x: hidden; }
+
+/* NAV */
+nav { position: sticky; top: 0; z-index: 100; background: var(--cream); border-bottom: 1px solid var(--rule); padding: 12px 40px; display: flex; align-items: center; justify-content: space-between; }
+.nlogo { font-family: 'Lora', serif; font-size: 15px; font-weight: 700; color: var(--ink); }
+.nlogo span { color: var(--green); }
+.ntabs { display: flex; gap: 2px; }
+.ntab { font-family: 'Source Sans 3', sans-serif; font-size: 13px; font-weight: 400; padding: 5px 14px; border: 1px solid transparent; border-radius: 3px; cursor: pointer; background: none; color: var(--muted); transition: all 0.18s; }
+.ntab:hover { color: var(--ink); background: var(--rule); }
+.ntab.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.nflag { display: flex; flex-direction: column; width: 20px; height: 13px; border-radius: 2px; overflow: hidden; border: 1px solid var(--rule); }
+.nflag div { flex: 1; }
+
+/* PAGE SYSTEM */
+.page { display: none; min-height: calc(100vh - 47px); }
+.page.active { display: block; }
+.inner { max-width: 860px; margin: 0 auto; padding: 60px 40px; }
+
+/* SHARED */
+.sec-kicker { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; font-weight: 500; }
+.sec-h { font-family: 'Lora', serif; font-size: clamp(28px, 4vw, 44px); font-weight: 700; line-height: 1.15; margin-bottom: 8px; letter-spacing: -0.3px; }
+.sec-sub { font-size: 15px; color: var(--ink2); max-width: 580px; margin-bottom: 36px; font-weight: 300; line-height: 1.7; }
+.caption { font-size: 12px; color: var(--muted); font-style: italic; margin-top: 8px; line-height: 1.5; }
+.note-box { background: var(--green-light); border-left: 3px solid var(--green); padding: 14px 18px; font-size: 13px; color: var(--green); border-radius: 0 3px 3px 0; line-height: 1.6; }
+
+/* HOME */
+.home-kicker { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; font-weight: 500; }
+.home-h1 { font-family: 'Lora', serif; font-size: clamp(38px, 5vw, 62px); font-weight: 700; line-height: 1.1; color: var(--ink); margin-bottom: 24px; letter-spacing: -0.5px; }
+.home-h1 em { font-style: italic; color: var(--green); }
+.home-intro { font-size: 17px; color: var(--ink2); max-width: 620px; line-height: 1.75; margin-bottom: 36px; font-weight: 300; }
+.home-stats { display: flex; gap: 0; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; max-width: 600px; margin-bottom: 10px; }
+.hstat { flex: 1; padding: 20px 22px; border-right: 1px solid var(--rule); }
+.hstat:last-child { border-right: none; }
+.hstat-n { font-family: 'Lora', serif; font-size: 30px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+.hstat-n.r { color: var(--red); } .hstat-n.g { color: var(--green); } .hstat-n.b { color: var(--blue); }
+.hstat-l { font-size: 12px; color: var(--ink2); line-height: 1.4; font-weight: 500; }
+.hstat-note { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.home-cta { display: flex; gap: 12px; align-items: center; margin: 28px 0; }
+.btn-primary { font-family: 'Source Sans 3', sans-serif; font-size: 13px; font-weight: 600; padding: 10px 22px; background: var(--green); color: #fff; border: none; border-radius: 3px; cursor: pointer; transition: background 0.18s; }
+.btn-primary:hover { background: #1f5234; }
+.btn-secondary { font-family: 'Source Sans 3', sans-serif; font-size: 13px; color: var(--muted); background: none; border: none; cursor: pointer; transition: color 0.18s; }
+.btn-secondary:hover { color: var(--ink); }
+
+/* AUDIENCE TAGS on home */
+.audience-strip { display: flex; gap: 8px; flex-wrap: wrap; margin: 28px 0 8px; }
+.aud-tag { font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 3px; border: 1px solid; }
+.aud-tag.g { background: var(--green-light); color: var(--green); border-color: #b0d9c0; }
+.aud-tag.b { background: var(--blue-light); color: var(--blue); border-color: #aec4e8; }
+.aud-tag.a { background: var(--amber-light); color: var(--amber); border-color: #e0c090; }
+.aud-tag.r { background: var(--red-light); color: var(--red); border-color: #e8b0a8; }
+
+/* ISSUES */
+.igrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+.icard { background: var(--cream); padding: 28px 24px; transition: background 0.18s; }
+.icard:hover { background: #f2ede4; }
+.itag { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 2px 8px; border-radius: 2px; margin-bottom: 14px; }
+.itag.r { background: var(--red-light); color: var(--red); }
+.itag.a { background: var(--amber-light); color: var(--amber); }
+.itag.b { background: var(--blue-light); color: var(--blue); }
+.itag.g { background: var(--green-light); color: var(--green); }
+.inum { font-family: 'Lora', serif; font-size: 48px; font-weight: 700; line-height: 1; margin-bottom: 8px; }
+.inum.r { color: var(--red); } .inum.a { color: var(--amber); } .inum.b { color: var(--blue); } .inum.g { color: var(--green); }
+.icard h3 { font-family: 'Lora', serif; font-size: 15px; font-weight: 600; margin-bottom: 6px; line-height: 1.4; }
+.icard p { font-size: 13px; color: var(--ink2); line-height: 1.65; margin-bottom: 8px; }
+.geo-label { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-top: 10px; margin-bottom: 3px; }
+
+/* AUDIENCE SECTIONS */
+.aud-section { margin-top: 40px; }
+.aud-section-title { font-family: 'Lora', serif; font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+.aud-section-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+.aud-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.aud-card { border: 1px solid var(--rule); border-radius: 4px; padding: 18px 16px; background: var(--cream); }
+.aud-card-who { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+.aud-card-who.g { color: var(--green); } .aud-card-who.b { color: var(--blue); } .aud-card-who.a { color: var(--amber); } .aud-card-who.r { color: var(--red); }
+.aud-card h4 { font-family: 'Lora', serif; font-size: 14px; font-weight: 600; margin-bottom: 6px; line-height: 1.35; }
+.aud-card p { font-size: 12px; color: var(--ink2); line-height: 1.6; }
+
+/* PLAN */
+.pillars { display: flex; flex-direction: column; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; margin-top: 28px; }
+.pillar { background: var(--cream); display: grid; grid-template-columns: 48px 1fr 32px; gap: 16px; align-items: start; padding: 24px 22px; cursor: pointer; transition: background 0.18s; }
+.pillar:hover { background: #f2ede4; }
+.pillar.open { background: #f0ede6; }
+.pnum { font-family: 'Lora', serif; font-size: 32px; font-weight: 700; color: var(--rule); line-height: 1; padding-top: 2px; }
+.pillar.p1 .pnum { color: #b8d9c8; } .pillar.p2 .pnum { color: #b8cbdf; } .pillar.p3 .pnum { color: #ddd0bc; }
+.ptag { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; display: block; margin-bottom: 4px; }
+.ptag.g { color: var(--green); } .ptag.b { color: var(--blue); } .ptag.a { color: var(--amber); }
+.pillar h3 { font-family: 'Lora', serif; font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+.pillar-detail { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.3s; opacity: 0; }
+.pillar.open .pillar-detail { max-height: 400px; opacity: 1; }
+.pillar-detail p { font-size: 13px; color: var(--ink2); line-height: 1.7; padding-top: 10px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.chip { font-size: 11px; padding: 3px 10px; border-radius: 2px; font-weight: 500; }
+.chip.g { background: var(--green-light); color: var(--green); } .chip.b { background: var(--blue-light); color: var(--blue); } .chip.a { background: var(--amber-light); color: var(--amber); }
+.parrow { font-size: 16px; color: var(--muted); transition: transform 0.3s; text-align: center; padding-top: 4px; }
+.pillar.open .parrow { transform: rotate(90deg); color: var(--ink); }
+.pillar-audiences { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.pillar-audiences strong { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.pillar-audiences p { color: var(--muted); font-size: 12px; padding-top: 4px; }
+
+/* BLOG */
+.blog-wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: start; margin-top: 36px; }
+.blog-date { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; font-weight: 500; }
+.blog-h { font-family: 'Lora', serif; font-size: clamp(26px, 3.5vw, 40px); font-weight: 700; line-height: 1.15; letter-spacing: -0.3px; color: var(--ink); margin-bottom: 14px; }
+.blog-h .g { color: var(--green); }
+.blog-byline { font-size: 12px; color: var(--muted); padding-top: 14px; border-top: 1px solid var(--rule); line-height: 1.5; }
+.blog-body p { font-size: 14px; color: var(--ink2); line-height: 1.85; margin-bottom: 16px; }
+.blog-body p:last-child { margin-bottom: 0; }
+.blog-body strong { color: var(--ink); font-weight: 600; }
+.bquote { border-left: 3px solid var(--green); padding: 12px 16px; background: var(--green-light); border-radius: 0 3px 3px 0; margin: 16px 0; }
+.bquote p { font-style: italic; font-size: 14px; color: var(--green) !important; margin-bottom: 0 !important; line-height: 1.6; }
+.geo-callout { border: 1px solid var(--rule); border-radius: 4px; padding: 16px 18px; margin-top: 16px; background: #f2ede4; }
+.geo-callout strong { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
+.geo-callout p { font-size: 13px; color: var(--ink2); line-height: 1.65; margin: 0; }
+
+/* OUTCOMES */
+.ogrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+.ocard { background: var(--cream); padding: 22px 20px; transition: background 0.18s; }
+.ocard:hover { background: #f2ede4; }
+.oicon { font-size: 24px; display: block; margin-bottom: 10px; }
+.ocard h4 { font-family: 'Lora', serif; font-weight: 600; font-size: 14px; margin-bottom: 6px; line-height: 1.35; }
+.ocard p { font-size: 12px; color: var(--ink2); line-height: 1.6; margin-bottom: 6px; }
+.ocard .who { font-size: 11px; color: var(--muted); font-style: italic; }
+.pbars-wrap { border-top: 1px solid var(--rule); padding-top: 36px; margin-top: 36px; }
+.pbtitle { font-family: 'Lora', serif; font-size: 18px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+.pbtitle-sub { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+.pbar-row { margin-bottom: 18px; }
+.pbar-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.pbar-name { font-weight: 600; font-size: 13px; }
+.pbar-val { font-family: 'Lora', serif; font-size: 16px; font-weight: 700; }
+.pbar-val.r { color: var(--red); } .pbar-val.b { color: var(--blue); } .pbar-val.a { color: var(--amber); }
+.pbar-track { height: 5px; background: var(--rule); border-radius: 99px; overflow: hidden; }
+.pbar-fill { height: 100%; transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 99px; }
+.cta-strip { background: var(--ink); margin: 48px -40px -60px; padding: 48px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+.cta-h { font-family: 'Lora', serif; font-size: clamp(22px, 3vw, 36px); font-weight: 700; line-height: 1.2; color: #fff; letter-spacing: -0.3px; }
+.cta-h em { font-style: italic; color: #8ed9b0; }
+.budget-pill { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; padding: 14px 20px; text-align: right; }
+.budget-n { font-family: 'Lora', serif; font-size: 26px; font-weight: 700; color: #8ed9b0; line-height: 1; }
+.budget-l { font-size: 11px; color: rgba(255,255,255,0.35); letter-spacing: 0.5px; margin-top: 4px; }
+.btn-white { font-family: 'Source Sans 3', sans-serif; font-size: 13px; font-weight: 600; padding: 10px 20px; background: #fff; color: var(--ink); border: none; border-radius: 3px; cursor: pointer; transition: background 0.18s; margin-top: 12px; }
+.btn-white:hover { background: #eee; }
+
+/* FOOTER */
+footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,0.06); padding: 18px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+.flogo { font-family: 'Lora', serif; font-size: 13px; font-weight: 600; color: #fff; }
+.flogo span { color: #8ed9b0; }
+.fright { font-size: 11px; color: rgba(255,255,255,0.3); }
+
+/* DIVIDER */
+.hdiv { border: none; border-top: 1px solid var(--rule); }
+
+@media(max-width: 680px) {
+  nav { padding: 10px 20px; }
+  .inner { padding: 40px 20px; }
+  .igrid, .ogrid, .aud-grid { grid-template-columns: 1fr; }
+  .blog-wrap { grid-template-columns: 1fr; gap: 32px; }
+  .cta-strip { flex-direction: column; margin: 40px -20px -40px; padding: 36px 20px; }
+  .budget-pill { text-align: left; }
+  .home-stats { flex-direction: column; }
+  .hstat { border-right: none; border-bottom: 1px solid var(--rule); }
+  .hstat:last-child { border-bottom: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nlogo">Southeast <span>Bulgaria</span> 2026</div>
+  <div class="ntabs">
+    <button class="ntab active" data-tab="home">Home</button>
+    <button class="ntab" data-tab="issues">Issues</button>
+    <button class="ntab" data-tab="plan">Plan</button>
+    <button class="ntab" data-tab="blog">Blog</button>
+    <button class="ntab" data-tab="outcomes">Outcomes</button>
+  </div>
+  <div class="nflag">
+    <div style="background:#fff"></div>
+    <div style="background:#00966E"></div>
+    <div style="background:#D62612"></div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="s-home">
+  <div class="inner" style="padding-bottom:0">
+    <div class="home-kicker">Regional Development Campaign — Bulgaria 2026</div>
+    <h1 class="home-h1">Building the <em>Southeast</em>:<br>A plan for the people who stayed</h1>
+    <p class="home-intro">The Southeastern Region has lost 125,000 residents in ten years. Young people leave for Sofia or Western Europe. Coal jobs are disappearing without a clear replacement. Rural villages are cut off from the rest of the economy. This plan is about changing that - through investment in energy, infrastructure, and education across four provinces: Burgas, Stara Zagora, Sliven, and Yambol.</p>
+
+    <div class="home-stats">
+      <div class="hstat">
+        <div class="hstat-n r">-12%</div>
+        <div class="hstat-l">Population loss</div>
+        <div class="hstat-note">2011-2021 Census (NSI)</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n g">€700M-€1B</div>
+        <div class="hstat-l">Proposed investment</div>
+        <div class="hstat-note">EU funds + state + private</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n b">4</div>
+        <div class="hstat-l">Provinces targeted</div>
+        <div class="hstat-note">Burgas, St. Zagora, Sliven, Yambol</div>
+      </div>
+    </div>
+    <p class="caption" style="max-width:600px;margin-bottom:28px">
+      <strong>Figure 1.</strong> Population and investment data for the Southeastern Region. Source: NSI Census 2021. A replacement rate below 100% means the population is shrinking faster than it is being replaced.
+    </p>
+
+    <div class="home-cta">
+      <button class="btn-primary" onclick="goTo('issues')">See the issues</button>
+      <button class="btn-secondary" onclick="goTo('plan')">Read the plan -></button>
+    </div>
+  </div>
+  <hr class="hdiv">
+</div>
+
+<!-- ISSUES -->
+<div class="page" id="s-issues">
+  <div class="inner">
+    <div class="sec-kicker">01 — Main Issues</div>
+    <h2 class="sec-h">What's going wrong</h2>
+    <p class="sec-sub">Four problems that have been pushing people out of Burgas, Sliven, Stara Zagora, and Yambol.</p>
+
+    <div class="igrid">
+      <div class="icard">
+        <span class="itag r">Population</span>
+        <div class="inum r">-12%</div>
+        <h3>125,000 people gone in 10 years</h3>
+        <p>Young people move to Sofia or Western Europe for better pay and prospects. Yambol's replacement rate has dropped to 60.1%, meaning the province loses population roughly twice as fast as it replaces it.</p>
+      </div>
+      <div class="icard">
+        <span class="itag a">Energy</span>
+        <div class="inum a">Coal</div>
+        <h3>Maritsa East is running out of time</h3>
+        <p>Maritsa East is Bulgaria's largest energy source and one of the EU's biggest lignite coal sites. Thousands of Stara Zagora jobs depend on it. But EU climate rules will force coal power to close by the 2030s - and there is currently no plan for what comes next.</p>
+      </div>
+      <div class="icard">
+        <span class="itag b">Employment</span>
+        <div class="inum b">46pt</div>
+        <h3>Education decides who can find work</h3>
+        <p>Among university graduates, 83% are employed in the region. Among those with only primary education, the figure is 37%. That 46-point gap shows clearly who the local economy is working for and who it is leaving behind.</p>
+      </div>
+      <div class="icard">
+        <span class="itag g">Rural Access</span>
+        <div class="inum g">Rural</div>
+        <h3>Villages cut off from work and services</h3>
+        <p>Dozens of settlements in Yambol and Sliven have no reliable broadband, poor roads, and no nearby employers. Without basic digital or physical connections, starting a business or working remotely is not a realistic option.</p>
+      </div>
+    </div>
+    <p class="caption" style="margin-top:14px"><strong>Figure 2.</strong> The four main issues facing the Southeastern Region, with geographic context. Data: NSI Census 2021; Eurostat employment statistics 2022.</p>
+
+    <div class="aud-section">
+      <h3 class="aud-section-title">Impact on groups</h3>
+      <div class="aud-grid">
+        <div class="aud-card">
+          <div class="aud-card-who g">⚡ Coal workers</div>
+          <h4>Jobs disappearing, no clear path</h4>
+          <p>Workers at Maritsa East know the closure is coming. Without a retraining plan, thousands face unemployment with no obvious alternative employer in the area.</p>
+        </div>
+        <div class="aud-card">
+          <div class="aud-card-who a">🎓 Young people</div>
+          <h4>Few jobs, no affordable housing</h4>
+          <p>Graduates and school leavers see little to keep them here. Leaving for Sofia or abroad is not always a preference - for many it feels like the only realistic choice.</p>
+        </div>
+        <div class="aud-card">
+          <div class="aud-card-who b">🚆 Rural communities</div>
+          <h4>Cut off from the regional economy</h4>
+          <p>Villages with no bus route, no broadband, and no nearby services are effectively isolated. The regional decline is most visible here - and so is the need for investment.</p>
+        </div>
+        <div class="aud-card">
+          <div class="aud-card-who r">🏘️ Ethnic minorities</div>
+          <h4>Left furthest behind</h4>
+          <p>The region's Turkish and Roma communities are disproportionately concentrated in areas with the weakest infrastructure and fewest jobs. Any plan that ignores this is not a plan for the whole region.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PLAN -->
+<div class="page" id="s-plan">
+  <div class="inner">
+    <div class="sec-kicker">02 — The Plan</div>
+    <h2 class="sec-h">Three pillars,<br>one region</h2>
+    <p class="sec-sub">Three investment areas, each targeting a specific problem. Click any row to read more.</p>
+
+    <div class="pillars">
+      <div class="pillar p1" onclick="togglePillar(this)">
+        <div class="pnum">01</div>
+        <div class="pbody">
+          <span class="ptag g">Green Energy</span>
+          <h3>Transform Maritsa East</h3>
+          <div class="pillar-detail">
+            <p>The Thracian Plain receives over 2,400 hours of sunlight per year - one of the highest figures in Europe. The plan invests in solar parks and wind facilities to replace coal generation as EU deadlines approach. Every coal worker affected is offered a funded retraining programme in renewable engineering or related technical work. The transition is planned with workers, not around them.</p>
+            <div class="chips">
+              <span class="chip g">Solar parks</span>
+              <span class="chip g">Wind energy</span>
+              <span class="chip g">Worker retraining</span>
+            </div>
+
+          </div>
+        </div>
+        <div class="parrow">›</div>
+      </div>
+      <div class="pillar p2" onclick="togglePillar(this)">
+        <div class="pnum">02</div>
+        <div class="pbody">
+          <span class="ptag b">Infrastructure</span>
+          <h3>Connect every community</h3>
+          <div class="pillar-detail">
+            <p>The Southeastern Region has four provinces but no fast rail connection between them. The plan upgrades railway lines across Burgas, Sliven, Stara Zagora, and Yambol, expands the Port of Burgas to handle more trade, and delivers broadband and road improvements to rural municipalities that are currently cut off from the regional economy. Better connections reduce the practical cost of living outside a city centre.</p>
+            <div class="chips">
+              <span class="chip b">Railway upgrades</span>
+              <span class="chip b">Port of Burgas</span>
+              <span class="chip b">Rural broadband</span>
+            </div>
+
+          </div>
+        </div>
+        <div class="parrow">›</div>
+      </div>
+      <div class="pillar p3" onclick="togglePillar(this)">
+        <div class="pnum">03</div>
+        <div class="pbody">
+          <span class="ptag a">Education and Retention</span>
+          <h3>Give young people a reason to stay</h3>
+          <div class="pillar-detail">
+            <p>University-business partnerships create direct routes from study to local employment. Affordable housing support is available for graduates who would otherwise leave for Sofia. Startup hubs in Burgas and Stara Zagora offer workspace, mentoring, and small grants for new businesses. The goal is a local economy that young people see a future in - not one they feel they have to escape.</p>
+            <div class="chips">
+              <span class="chip a">Startup hubs</span>
+              <span class="chip a">Affordable housing</span>
+              <span class="chip a">Vocational training</span>
+            </div>
+
+          </div>
+        </div>
+        <div class="parrow">›</div>
+      </div>
+    </div>
+    <p class="caption" style="margin-top:14px"><strong>Figure 3.</strong> The three investment pillars of the Southeast Bulgaria Development Plan. Click any row to expand.</p>
+  </div>
+</div>
+
+<!-- BLOG -->
+<div class="page" id="s-blog">
+  <div class="inner">
+    <div class="sec-kicker">03 — Opinion</div>
+
+    <div class="blog-wrap">
+      <div>
+        <div class="blog-date">May 2026</div>
+        <h2 class="blog-h">The Southeast <span class="g">has been left behind.</span><br>This plan changes that.</h2>
+        <div class="blog-byline">District Governor<br>Regional Development Council<br>Southeastern Level 2 Region</div>
+      </div>
+      <div class="blog-body">
+        <p>Between 2011 and 2021, the Southeastern Region lost <strong>125,000 people</strong> - roughly the entire population of Stara Zagora city. These are not statistics. They are empty classrooms in Yambol, closed shops in Sliven, and families split across three countries because there was no work close to home. Young people are leaving for Sofia, for Germany, for anywhere with visible prospects. That is not some natural trend. It is the predictable result of decades of underinvestment in a region treated as an afterthought.</p>
+
+        <div class="bquote"><p>"The Maritsa East coal jobs will change whether we plan for it or not. We are choosing to plan - and to plan with the workers, not around them."</p></div>
+
+        <p>This plan asks for <strong>€700M to €1B over several years</strong>, drawn from EU structural funds, the Bulgarian state budget, and private sector investment. That figure means solar panels on the Thracian Plain. It means a train that actually connects Yambol to Burgas. It means a startup grant for a graduate who wanted to stay but needed one concrete reason to do so.</p>
+
+        <p>Three pillars. Four provinces. One region that has waited long enough.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OUTCOMES -->
+<div class="page" id="s-outcomes">
+  <div class="inner">
+    <div class="sec-kicker">04 — What changes</div>
+    <h2 class="sec-h">Projected benefits</h2>
+    <p class="sec-sub">The concrete outcomes the plan is designed to achieve across all four provinces - and who each one benefits most.</p>
+
+    <div class="ogrid">
+      <div class="ocard">
+        <span class="oicon">⚡</span>
+        <h4>A clear path for coal workers</h4>
+        <p>Funded retraining means no worker faces the energy transition without options. New roles in renewable energy replace the ones being phased out.</p>
+        <p class="who">Who benefits: Maritsa East workers, Stara Zagora province</p>
+      </div>
+      <div class="ocard">
+        <span class="oicon">🚆</span>
+        <h4>Faster trains, better roads</h4>
+        <p>All four provinces connected by upgraded rail. Commuting and trade between cities becomes practical for the first time.</p>
+        <p class="who">Who benefits: Rural communities, employers, all residents</p>
+      </div>
+      <div class="ocard">
+        <span class="oicon">🎓</span>
+        <h4>Young people stay and build here</h4>
+        <p>Housing support and startup grants give the next generation a local future. The plan makes staying a realistic choice, not just a wish.</p>
+        <p class="who">Who benefits: Graduates, young families, ages 18-35</p>
+      </div>
+      <div class="ocard">
+        <span class="oicon">📶</span>
+        <h4>Broadband reaches rural areas</h4>
+        <p>Remote work and online education become available in every municipality. Villages that are currently cut off get a connection to the broader economy.</p>
+        <p class="who">Who benefits: Rural villages in Yambol and Sliven</p>
+      </div>
+      <div class="ocard">
+        <span class="oicon">⚓</span>
+        <h4>Port of Burgas drives trade</h4>
+        <p>Expanded logistics capacity attracts foreign investment and opens up trade routes across the Black Sea coast.</p>
+        <p class="who">Who benefits: Businesses, port workers, Burgas province</p>
+      </div>
+      <div class="ocard">
+        <span class="oicon">🇧🇬</span>
+        <h4>More EU funding for Bulgaria</h4>
+        <p>Moving from Level 2 to Level 1 region status unlocks higher EU cohesion grants. The whole country benefits when the Southeast grows.</p>
+        <p class="who">Who benefits: All four provinces; Bulgaria nationally</p>
+      </div>
+    </div>
+    <p class="caption" style="margin-bottom:0"><strong>Figure 4.</strong> Projected outcomes by investment pillar. Each card notes the specific audience or area that benefits most.</p>
+
+    <div class="pbars-wrap">
+      <div class="pbtitle">Demographic replacement rate by province (2021)</div>
+      <div class="pbtitle-sub">A replacement rate below 100% means the population is declining. The lower the figure, the faster the decline. All four provinces are below the threshold. Source: NSI Census 2021.</div>
+      <div style="max-width:520px">
+        <div class="pbar-row">
+          <div class="pbar-top"><span class="pbar-name">Sliven</span><span class="pbar-val r">79.4%</span></div>
+          <div class="pbar-track"><div class="pbar-fill" id="p1" style="width:0%;background:var(--red)"></div></div>
+        </div>
+        <div class="pbar-row">
+          <div class="pbar-top"><span class="pbar-name">Burgas</span><span class="pbar-val b">66.6%</span></div>
+          <div class="pbar-track"><div class="pbar-fill" id="p2" style="width:0%;background:var(--blue)"></div></div>
+        </div>
+        <div class="pbar-row">
+          <div class="pbar-top"><span class="pbar-name">Stara Zagora</span><span class="pbar-val a">62.5%</span></div>
+          <div class="pbar-track"><div class="pbar-fill" id="p3" style="width:0%;background:var(--amber)"></div></div>
+        </div>
+        <div class="pbar-row">
+          <div class="pbar-top"><span class="pbar-name">Yambol</span><span class="pbar-val r">60.1%</span></div>
+          <div class="pbar-track"><div class="pbar-fill" id="p4" style="width:0%;background:var(--red)"></div></div>
+        </div>
+      </div>
+      <p class="caption" style="max-width:520px"><strong>Figure 5.</strong> Replacement rate by province. Yambol is the most at-risk at 60.1%, meaning the province is losing population nearly twice as fast as it is replacing it. All four provinces require intervention.</p>
+    </div>
+
+    <div class="cta-strip">
+      <div class="cta-h">The Southeast<br><em>deserves better.</em></div>
+      <div>
+        <div class="budget-pill">
+          <div class="budget-n">€700M-€1B</div>
+          <div class="budget-l">EU + Bulgarian State + Private Sector</div>
+        </div>
+        <button class="btn-white" onclick="goTo('home')">Back to top</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="flogo">Southeast <span>Bulgaria</span> Development Plan 2026</div>
+  <div class="fright">Regional Development Council — Data: NSI Census 2021 &amp; Eurostat</div>
+</footer>
+
+<script>
+function goTo(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(t => t.classList.remove('active'));
+  document.getElementById('s-' + id).classList.add('active');
+  document.querySelector(`[data-tab="${id}"]`).classList.add('active');
+  window.scrollTo(0, 0);
+  if (id === 'outcomes') triggerBars();
+}
+document.querySelectorAll('.ntab').forEach(btn => {
+  btn.addEventListener('click', () => goTo(btn.dataset.tab));
+});
+function togglePillar(el) {
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.pillar').forEach(p => p.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+}
+let barsTriggered = false;
+function triggerBars() {
+  if (barsTriggered) return;
+  barsTriggered = true;
+  setTimeout(() => {
+    document.getElementById('p1').style.width = '79.4%';
+    document.getElementById('p2').style.width = '66.6%';
+    document.getElementById('p3').style.width = '62.5%';
+    document.getElementById('p4').style.width = '60.1%';
+  }, 300);
+}
+</script>
+</body>
+</html>
